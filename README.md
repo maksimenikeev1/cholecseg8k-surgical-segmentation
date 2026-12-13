@@ -30,6 +30,11 @@ The notebook is written as a journal, mistakes included, because the mistakes we
 
 ## Results
 
+![Leakage, validation vs test, and per-surgery test scores](media/fig1_generalization.png)
+
+*(a) The same model scored on random held-out frames from its training surgeries vs on surgeries it never saw.
+(b) Per-class IoU on the validation vs test surgeries. (c) Test score per surgery: one unusual surgery drives the drop.*
+
 ### Three training runs (validation surgeries)
 
 | Run | Change | Val mIoU (no background) |
@@ -89,6 +94,15 @@ near-duplicates, so a random split tests the model on frames it has effectively 
 | abdominal wall | 0.981 | 0.937 | 0.044 |
 
 The gap is biggest on the hard, variable classes and smallest on the big, consistent ones.
+
+### Why the gallbladder fails: it often looks small
+
+![Gallbladder IoU vs gallbladder size, with a failure example](media/fig2_gallbladder_size.png)
+
+On the validation surgeries, the gallbladder scores ~0.7 when it fills ~10% of the frame (video20) and drops toward 0
+when it fills under 1% (video43). In the example, the model labels 638 of the 661 gallbladder pixels as fat.
+Caveat: frames within a surgery are consecutive video, so this is really three surgeries, not 640 independent points,
+and within video27 size shows no clear trend. "Small" and "which surgery" are tangled together.
 
 ## What I learned
 
